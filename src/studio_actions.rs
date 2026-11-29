@@ -251,6 +251,7 @@ impl Editor {
             "show_ui" => (true, Some(self.starter_gui_shown())),
             "show_core_ui" => (true, Some(self.ui.show_core_gui)),
             "play_full" => (true, Some(self.ui.play_full)),
+            "toggle_panels" => (true, Some(crate::panels::hidden())),
             "screenshot" => (true, None),
             "mute" => (true, Some(rustudio_engine::audio::muted())),
             "audio_preview" => {
@@ -642,6 +643,7 @@ impl Editor {
                 let tb = &a["constraint:".len()..];
                 self.trigger_builtin_plugin_button("ConstraintTool", Some(tb), Some("Place"));
             }
+            "toggle_panels" => crate::panels::toggle_hidden(),
             "show_grid" => self.show_grid = !self.show_grid,
             "align_dragged" => self.align_dragged = !self.align_dragged,
             "dragger_menu" => egui::Popup::open_id(ctx, egui::Id::new(crate::studio_ribbon::DRAGGER_MENU_ID)),

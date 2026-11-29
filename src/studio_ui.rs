@@ -283,6 +283,7 @@ pub const VIEW: &[M] = &[
     I("Zoom Out", "Ctrl+-", "zoom_out"),
     I("Full Screen", "F11", "full_screen"),
     I("Play Fills the Screen", "", "play_full"),
+    I("Hide Panels", "", "toggle_panels"),
     // Which adapter and driver draw the 3D view; on Android the Mesa
     // driver switch (src/graphics_settings.rs). The quality settings are
     // File > Studio Settings > rustudio > Performance.

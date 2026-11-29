@@ -3218,12 +3218,24 @@ impl RustudioApp {
                     .filter(|(i, _)| !i.is_main())
                     .flat_map(|(_, s)| s.iter_all_tabs().map(|(_, t)| *t).collect::<Vec<_>>())
                     .collect();
-                DockArea::new(&mut self.dock)
-                    .style(theme::dock_style(ui.style()))
-                    .show_add_buttons(false)
-                    .show_leaf_collapse_buttons(false)
-                    .show_leaf_close_all_buttons(false)
-                    .show_inside(ui, &mut Viewer { ed: &mut self.ed, window: None, windows: &windows });
+                if crate::panels::hidden() {
+                    // View > Hide Panels: a view-only dock (the 3D viewport's
+                    // own tab); the real layout in self.dock is left intact.
+                    let mut view_only = DockState::new(vec![Tab::Viewport]);
+                    DockArea::new(&mut view_only)
+                        .style(theme::dock_style(ui.style()))
+                        .show_add_buttons(false)
+                        .show_leaf_collapse_buttons(false)
+                        .show_leaf_close_all_buttons(false)
+                        .show_inside(ui, &mut Viewer { ed: &mut self.ed, window: None, windows: &windows });
+                } else {
+                    DockArea::new(&mut self.dock)
+                        .style(theme::dock_style(ui.style()))
+                        .show_add_buttons(false)
+                        .show_leaf_collapse_buttons(false)
+                        .show_leaf_close_all_buttons(false)
+                        .show_inside(ui, &mut Viewer { ed: &mut self.ed, window: None, windows: &windows });
+                }
             });
         drop(_dock_scope);
         self.reset_document_tabs();

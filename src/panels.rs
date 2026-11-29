@@ -24,6 +24,22 @@
 use std::collections::HashMap;
 
 use egui_dock::{DockState, Node, NodeIndex, SurfaceIndex, TabPath};
+
+/// View > Hide Panels: the docked side panels collapse, leaving the 3D view's
+/// own tab (the viewport is itself a dock tab, so the dock is swapped for a
+/// view-only one while hidden). The real layout in `App::dock` is never
+/// touched, so toggling back restores it exactly.
+static HIDDEN: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+/// Whether View > Hide Panels is on.
+pub fn hidden() -> bool {
+    HIDDEN.load(std::sync::atomic::Ordering::SeqCst)
+}
+
+/// Flips View > Hide Panels.
+pub fn toggle_hidden() {
+    HIDDEN.swap(!HIDDEN.load(std::sync::atomic::Ordering::SeqCst), std::sync::atomic::Ordering::SeqCst);
+}
 use serde::{Deserialize, Serialize};
 
 use crate::app::Tab;
